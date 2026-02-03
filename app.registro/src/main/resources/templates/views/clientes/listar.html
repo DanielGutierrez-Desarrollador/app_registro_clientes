@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantilla/template :: head">
+  <meta charset="UTF-8">
+</head>
+<body>
+
+<header th:replace="plantilla/template :: header"></header>
+
+<div class="container">
+  <h1 th:text="${titulo}" ></h1>
+
+</div>
+<div class="container">
+
+  <a class="btn btn-primary btn-sm" th:href="@{/views/clientes/crear/}"
+      th:text="'Nuevo Cliente'" title="Crear Nuevo Registro"></a>
+
+  <!-- Boton para descargar archivo Pdf -->
+  <a class="nav-link float-right" th:href="@{/views/clientes/pdf/}"
+     title="Exportar a PDF" target="_blank">
+
+    <img class="img-responsive center-box" th:src="@{/images/archivo-pdf.png}" height="auto">
+
+  </a>
+
+    <!-- Boton para descargar archivo Excel -->
+  <a class="nav-link float-right" th:href="@{/views/clientes/excel/}"
+     title="Exportar a Excel" target="_blank">
+
+       <img class="img-responsive center-box" th:src="@{/images/archivo-excel.png}" height="auto">
+
+  </a>
+
+  <table class="table">
+    <thead class="thead-dark">
+    <tr>
+      <th scope="col">IdCliente</th>
+      <th scope="col">Nombre</th>
+      <th scope="col">Apellido</th>
+      <th scope="col">Teléfono</th>
+      <th scope="col">Correo</th>
+      <th scope="col">Ciudad</th>
+      <th scope="col">Editar</th>
+      <th scope="col">Eliminar</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${clientes != null}" th:each="cl : ${clientes}">
+      <th scope="row" th:text="${cl.idCliente}"></th>
+      <td th:text="${cl.nombre}"></td>
+      <td th:text="${cl.apellido}"></td>
+      <td th:text="${cl.telefono}"></td>
+      <td th:text="${cl.email}"></td>
+      <td th:text="${cl.ciudad != null ? cl.ciudad.ciudad : 'Sin ciudad'}"></td>
+      <td>
+        <a class="btn btn-success btn-sm" th:href="@{/views/clientes/editar/} + ${cl.idCliente}"
+           th:text="'Editar'" title="Modificar Registro"></a>
+      </td>
+      <td>
+        <a class="btn btn-danger btn-sm" th:href="@{/views/clientes/eliminar/} + ${cl.idCliente}"
+           th:text="'Eliminar'" title="Eliminar Registro"
+           onclick="return confirm('Esta seguro que quiere eliminar el registro?');">
+        </a>
+      </td>
+    </tbody>
+  </table>
+</div>
+
+<footer th:replace="plantilla/template :: footer"></footer>
+
+</body>
+</html>

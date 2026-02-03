@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="plantilla/template :: head">
+    <meta charset="UTF-8">
+</head>
+<body>
+
+<!-- ===================== CONTENIDO ===================== -->
+<div class="container mt-5 mb-5">
+
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-body p-4">
+
+                    <!-- Logo -->
+                    <div class="text-center mb-4">
+                        <img th:src="@{/images/mi-gran-logo.png}"
+                             class="img-fluid"
+                             style="max-height:120px"
+                             alt="Logo principal">
+                    </div>
+
+                    <h4 class="text-center mb-2">Bienvenido</h4>
+                    <p class="text-center text-muted mb-4">
+                        Iniciá sesión para continuar
+                    </p>
+
+                    <!-- Mensaje de error -->
+                    <div th:if="${error}" class="alert alert-danger text-center">
+                        Usuario o contraseña incorrectos
+                    </div>
+
+                    <!-- Formulario Login -->
+                    <form th:action="@{/views/clientes/ingresar}" method="post">
+
+                        <div class="form-group">
+                            <label for="nombreUsuario">Usuario</label>
+                            <input type="text"
+                                   id="nombreUsuario"
+                                   name="nombreUsuario"
+                                   class="form-control"
+                                   placeholder="Ingrese su nombre de usuario"
+                                   required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contrasena">Contraseña</label>
+                            <input type="password"
+                                   id="contrasena"
+                                   name="contrasena"
+                                   class="form-control"
+                                   placeholder="Ingrese su contraseña"
+                                   required>
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-block">
+                            <img th:src="@{/images/archivo-cerradura.png}" height="20">
+                            Ingresar
+                        </button>
+
+
+                    </form>
+
+                    <!-- Enlaces secundarios -->
+                    <div class="text-center mt-3">
+                        <a href="#" class="text-muted small">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- ===================== FOOTER ===================== -->
+<footer th:replace="plantilla/template :: footer"></footer>
+
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <title>CRUD Cliente</title>
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+</head>
+<body class="pb-5">
+    <!-- BARRA DE NAVEGACION -->
+
+    <header th:fragment="header">
+
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/views/home}">
+                    <img th:src="@{/images/mi-logo.png}"
+                         class="img-fluid"
+                         style="max-height:40px"
+                         alt="Logo">
+                </a>
+            <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+                <!-- ENLACES DEL MENU -->
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav mr-auto">
+                    <li class="nav-item">
+                        <a style="color: white" class="nav-link" th:href="@{/views/clientes/listar}">Clientes</a>
+                    </li>
+                </ul>
+            </div>
+                <nav class="navbar navbar-dark bg-dark">
+
+                    <div class="dropdown ml-auto">
+
+                        <a class="nav-link dropdown-toggle text-white"
+                           href="#"
+                           id="userDropdown"
+                           role="button"
+                           data-toggle="dropdown"
+                           aria-haspopup="true"
+                           aria-expanded="false">
+
+                            Cerrar Sesión
+                        </a>
+
+                        <div class="dropdown-menu dropdown-menu-right text-center"
+                             aria-labelledby="userDropdown">
+
+                            <img th:src="@{/images/archivo-perfil.png}"
+                                 class="img-fluid rounded-circle mb-2"
+                                 style="max-height:64px">
+
+                            <p class="mb-0 font-weight-bold">Administrador</p>
+                            <p class="text-muted">Daniel</p>
+
+                            <div class="dropdown-divider"></div>
+
+                            <a class="dropdown-item text-danger"
+                               th:href="@{/views/clientes/inicio}">
+                                Cerrar sesión
+                            </a>
+                        </div>
+                    </div>
+
+                </nav>
+
+            </div>
+        </nav>
+
+        <!-- MENSAJES -->
+        <div class="alert alert-success alert-dismissable" th:if="${success != null}">
+            <label th:text="${success}"></label>
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+        <div class="alert alert-danger alert-dismissable" th:if="${error != null}">
+            <label th:text="${error}"></label>
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+        <div class="alert alert-warning alert-dismissable" th:if="${warning != null}">
+            <label th:text="${warning}"></label>
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+        <div class="alert alert-info alert-dismissable" th:if="${info != null}">
+            <label th:text="${info}"></label>
+            <button type="button" class="close" data-dismiss="alert">&times;</button>
+        </div>
+
+    </header>
+
+
+    <!-- CONTENIDO -->
+
+    <div class="container"></div>
+
+
+    <!-- PIE DE PAGINA -->
+
+    <footer th:fragment="footer" class="bg-dark text-center text-white fixed-bottom">
+
+        <div>
+            <p>Copyright Daniel Gutiérrez &copy; - 2025</p>
+        </div>
+
+        <script type="text/javascript" th:src="@{/js/jquery-3.3.1.slim.min.js}"></script>
+        <script type="text/javascript" th:src="@{/js/popper.min.js}"></script>
+        <script type="text/javascript" th:src="@{/js/bootstrap.min.js}"></script>
+
+    </footer>
+
+</body>
+</html>

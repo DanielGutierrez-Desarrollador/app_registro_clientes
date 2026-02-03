@@ -1,0 +1,39 @@
+services:
+  app_registro:
+    build: app.registro
+    mem_limit: 512m
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://registro_clientes:5432/spring_bd
+      SPRING_DATASOURCE_USERNAME: postgres
+      SPRING_DATASOURCE_PASSWORD: 123Daniel
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_JPA_PROPERTIES_HIBERNATE_DIALECT: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_APPLICATION_NAME: app_registro_clientes
+      SERVER_PORT: 8070
+    depends_on:
+      concesionaria_auto:
+        condition: service_healthy
+    restart: always
+
+  registro_clientes:
+    image: postgres:17.6
+    container_name: registro_clientes
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_DB: spring_bd
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 123Daniel
+    restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d spring_bd"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+
+volumes:
+  postgres_data:
